@@ -75,6 +75,11 @@ nav small{margin-left:auto}body,input,select{font-size:16px}#how,details{line-he
 <h2 id=name></h2><small id=meta></small><p id=caption>距离开售</p>
 <div id=timer><span id=digits></span><span id=ms></span></div>
 <div class=actions><button id=arm class=green></button><a id=go class=lite  rel="noopener noreferrer">立即打开大麦</a></div><div role=status id=status></div></div>
+<article hidden id=prep style="margin-top:16px;line-height:1.65">
+<h2 id=prepTitle></h2><p id=planText style="font-size:16px;color:inherit;overflow-wrap:anywhere"></p>
+<div id=railGuide>起售当天，在铁路 12306 App 查询行程，按页面提示预填乘车人、车次和席别，开售后由你一键提交。若显示“预约购票”，可按官方提示提前预约。<details><summary>没票时如何候补？</summary>在官方平台选择可候补的车次及席别，核对截止时间，提交并预付后由铁路系统按规则兑现。<br><a class=text rel="noreferrer" href="https://mobile.12306.cn/otsmobile/h5/otsbussiness/houbuRules/houbuRules.html">查看铁路官方候补规则</a></details></div>
+<div id=liveGuide>提前进入演出详情，核对场次、票档和观演人。如有“想看”或开售提醒，可在大麦内设置。开售后请自行选票并提交。</div>
+<button type=button class=lite id=planCopy>复制购票清单</button><small role=status id=copyHint></small></article>
 <p id=how>提醒只会响铃或打开官网。请保持亮屏，选票、提交和付款由你在官方平台操作。</p><section><article><div class=line><h2>开售日程</h2><button class=text id=edit>编辑当前任务</button></div><div id=list></div><p id=tip></p></article>
 <article><div class=line><h2>开抢前检查</h2><small id=count></small></div>
 <div id=checks></div><button class=text id=sound>▷ 试听提示音</button><small id=audioInfo></small></article></section>
@@ -93,9 +98,9 @@ nav small{margin-left:auto}body,input,select{font-size:16px}#how,details{line-he
 <fieldset id=train><div class=line><label>出发站<input id=from required maxlength=24 placeholder="上海虹桥"></label><button id=swap type=button class=lite aria-label="交换车站">⇄</button><label>到达站<input id=to required maxlength=24 placeholder="武汉"></label></div>
 <label>乘车日期<input type=date id=travel required></label>
 <div class=line><label>优先车次<input id=trains maxlength=80 placeholder="G1，G3"></label><label>席别<select id=seat><option>二等座</option><option>一等座</option><option>商务座</option><option>硬座</option><option>硬卧</option><option>软卧</option><option>软座</option><option>高级软卧</option><option>无座</option></select></label></div>
-<small>可留空按结果顺序选车。本站不收集姓名，请到官网选择对应车站、日期并填写乘车人。</small></fieldset>
+<small>车次可留空，提示信息仅用于本人核对。本站不收集姓名，请到官网选择对应车站、日期并填写乘车人。</small></fieldset>
 <label>开售时间（北京时间，按官方公布时间填写）<input type=datetime-local required step=1 id=date></label>
-<div class=line><label><span id=unit>张数</span><input id=qty type=number min=1 max=99 required></label><label style="flex:2">提醒方式<select id=mode><option value=30>提前 30 秒打开官网</option><option value=60>提前 1 分钟打开官网</option><option value=0>开售时打开官网</option><option value=-1>只响铃</option></select></label></div>
+<div class=line><label><span id=unit>张数</span><input id=qty type=number min=1 max=99 required></label><label style="flex:2">提醒方式<select id=mode><option value=300>提前 5 分钟打开官网</option><option value=30>提前 30 秒打开官网</option><option value=60>提前 1 分钟打开官网</option><option value=0>开售时打开官网</option><option value=-1>只响铃</option></select></label></div>
 <small>定时跳转仅打开官网。不会传递任务或代为下单。</small>
 <p id=error role=alert></p><div class=line><button type=button id=del class=text>删除任务</button><button id=submit>保存任务</button></div></form></dialog>
-<script src="./app.js"></script></html>
+<script src="./app.js?v=3"></script></html>

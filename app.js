@@ -19,6 +19,16 @@ $('sound').onclick=sound
 function stop(msg=''){active=false;trial=0;warning=false;$('status').textContent=msg;$('arm').textContent=current===demo?'体验 5 秒倒计时':'启动提醒与跳转';if(current.mode<0&&current!==demo)$('arm').textContent='启动提醒'}
 function render(){
 stop();let c=current
+$('prep').hidden=c===demo
+$('railGuide').hidden=!trainTask(c)
+$('liveGuide').hidden=trainTask(c)
+$('prepTitle').textContent=trainTask(c)?'12306 官方预填与候补':'大麦开售准备'
+$('planText').textContent=[c.name,trainTask(c)?[c.travel,c.trains,c.seat].filter(Boolean).join(' '):[c.show,c.prices].filter(Boolean).join(' '),c.qty+(trainTask(c)?' 人':' 张'),bj(c.time).replace('T',' ')+' 北京时间开售'].filter(Boolean).join(' · ')
+$('copyHint').textContent=''
+$('planCopy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('planText').textContent);$('copyHint').textContent='已复制，请在官方平台核对并填写。'}
+ catch{$('copyHint').textContent='请长按上方清单复制。'}
+}
 $('dashboard').hidden=c===demo
 $('welcome').hidden=c!==demo
 $('practice').hidden=c!==demo
@@ -56,7 +66,7 @@ if(current===demo)trial=Date.now()+5000
 else if(current.time<=Date.now()){stop('已到开售时间，请立即打开官网。');return}
 active=true;sound();$('arm').textContent='停止倒计时提醒'
 
-$('status').textContent=trial?'演示仅响铃，不跳转。':(current.mode<0?'开售时响铃':current.mode?'开售前 '+current.mode+' 秒自动进入官网':'开售时自动进入官网')+' · 保持本页在前台，避免休眠或刷新。'
+$('status').textContent=trial?'演示仅响铃，不跳转。':(current.mode<0?'开售时响铃':current.mode?'开售前 '+(current.mode>=60?current.mode/60+' 分钟':current.mode+' 秒')+'自动进入官网':'开售时自动进入官网')+' · 保持本页在前台，避免休眠或刷新。'
 tick()}
 
 function openForm(edit,isRail=false){
