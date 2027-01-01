@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),bj=t=>new Date(t+28800000).toISOString().slice(0,19),stamp=t=>bj(t).slice(5).replace('T',' ')
 for(let j=0;j<50;j++)$('art').innerHTML+='<path d="M0 '+(235+j*2)+' C210 '+(300-j*6)+' 205 '+(15+j*9)+' 345 '+(131+j*2)+' S470 '+(305-j*6)+' 595 '+(40+j*3)+'" fill="none" stroke="#beff61" opacity="'+(.14+j*.009)+'"/>'
 const railway='https://kyfw.12306.cn/otn/leftTicket/init'
-let rail=false
+let rail=false,linked=false
 const trainTask=t=>t.kind==='rail',platform=t=>trainTask(t)?'12306':'大麦'
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'&&/(^|\.)damai\.cn$/.test(u.hostname)&&!u.username&&!u.password&&!u.port}catch{return false}}
 let tasks=[]
@@ -18,7 +18,7 @@ osc.frequency.value=740+i*190;osc.connect(g).connect(ctx.destination);g.gain.set
 $('sound').onclick=sound
 function stop(msg=''){active=false;trial=0;warning=false;$('status').textContent=msg;$('arm').textContent=current===demo?'体验 5 秒倒计时':'启动提醒与跳转';if(current.mode<0&&current!==demo)$('arm').textContent='启动提醒'}
 function render(){
-stop();let c=current
+stop();let c=current;linkUI()
 $('prep').hidden=c===demo
 $('railGuide').hidden=!trainTask(c)
 $('liveGuide').hidden=trainTask(c)
@@ -80,7 +80,7 @@ function openForm(edit,isRail=false){
  $('unit').textContent=rail?'成人数':'张数';$('qty').max=rail?5:99
  $('titleInput').value=t.name||'';$('date').value=bj(t.time);$('error').textContent=''
  $('travel').min=bj(Date.now()).slice(0,10)
- for(let k of ['prices','qty','url','mode','show','from','to','trains','travel','seat'])$(k).value=t[k]??''
+ for(let k of ['prices','steps','total','qty','url','mode','show','from','to','trains','travel','seat'])$(k).value=t[k]??''
 
  $('del').hidden=!edit;$('modal').showModal();$('modal').scrollTop=0
 }
@@ -106,7 +106,7 @@ if(rail){
  Object.assign(fields,{name:from+' → '+to,url:railway,from,to,travel,trains,seat:get('seat')})
 }else{
  if(!safe(get('url'))||!get('titleInput'))return fail('请填演出全名和 damai.cn 官方 HTTPS 链接。')
- Object.assign(fields,{name:get('titleInput'),url:get('url'),prices:get('prices'),show:get('show')})
+ Object.assign(fields,{name:get('titleInput'),url:get('url'),prices:get('prices'),show:get('show'),steps:get('steps'),total:get('total')})
 }
 if(editing)tasks=tasks.filter(t=>t!==current)
 current=fields
@@ -118,6 +118,34 @@ $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(new URL('.',location.href).href);$('copy').textContent='已复制'}
  catch{$('urlText').textContent=new URL('.',location.href).href;$('copy').textContent='长按下方网址复制'}
 }
+function linkUI(){
+ $('send').hidden=!linked||current===demo
+ $('orionHow').hidden=!linked
+ $('how').hidden=linked
+ $('linkState').textContent=linked?'Orion 3.0 已连接 · 使用说明':'Orion 3.0 · 安装与连接'
+}
+$('copyHome').onclick=async()=>{
+ const url=new URL('.',location.href).href
+ try{await navigator.clipboard.writeText(url);$('copyResult').textContent='已复制，请粘贴到 Orion 新标签页。'}
+ catch{$('copyResult').textContent=url}
+}
+window.addEventListener('message',e=>{
+ if(e.source!==window||e.origin!==location.origin)return
+ if(e.data?.type==='tg-connected'&&e.data.info==='orion3'){linked=true;linkUI()}
+ if(e.data?.type==='tg-receipt'&&!e.data.info)$('status').textContent='导入失败，请检查是否有未清除的任务。'
+})
+$('send').onclick=()=>{
+ if(!linked||current===demo||!canChange())return
+ const c=current
+ if(c.time<=Date.now())return stop('请编辑任务并重新核对开售时间。')
+ const d={kind:c.kind,url:c.url,when:bj(c.time)}
+ if(trainTask(c))Object.assign(d,{route:[c.from,c.to,c.travel],seat:c.seat,trains:c.trains,qty:c.qty})
+ else Object.assign(d,{event:c.name,show:c.show,tier:c.prices,steps:c.steps||[c.show,c.prices].filter(Boolean).join('\n'),total:c.total||'',qty:c.qty+'张'})
+ stop('正在导入，请在官网核对并启动。')
+ window.postMessage({type:'tg-transfer',info:d},location.origin)
+ setTimeout(()=>{if(!active&&$('status').textContent.startsWith('正在导入'))$('status').textContent='未跳转？请检查扩展权限后重新打开本站。'},5000)
+}
+window.addEventListener('pageshow',()=>window.postMessage({type:'tg-ping'},location.origin))
 render()
 setInterval(tick,50)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})

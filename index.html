@@ -31,6 +31,11 @@ main>.line{justify-content:space-between}
 nav small{margin-left:auto}body,input,select{font-size:16px}#how,details{line-height:1.7}details{padding:16px 0;color:#4c5563}summary{font-weight:700;cursor:pointer}footer{flex-wrap:wrap}#copy{background:#252937;color:white}#urlText{overflow-wrap:anywhere;user-select:all}fieldset{min-width:0}#form input,#form select{min-width:0;max-width:100%}.line>label{min-width:0}button,a{touch-action:manipulation}#timer{white-space:nowrap}#name{overflow-wrap:anywhere}nav small{font-size:13px}#clock{font-variant-numeric:tabular-nums}.poster a{font-weight:700}#how{font-size:15px}
 </style><header><nav><strong><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13 1 3 14h7l-1 9 12-14h-8z"/></svg></i>TicketGo</strong><small>北京时间　<b id=clock></b></small></nav></header>
 <main><div class=line><h1>我的购票台</h1><button class=text id=practice>体验倒计时</button></div>
+<details id=orionSetup style="padding:0 0 16px"><summary id=linkState>Orion 3.0 · 安装与连接</summary>
+<p>微信中请先复制网址，在 Orion 新标签页打开并创建任务。提醒无需插件。要导入设置，请先停用旧版 TicketGo，避免两个版本同时操作。</p>
+<a class=lite download href="./TicketGo-Orion-3.zip">下载 Orion 3.0 ZIP</a> <button class=text id=copyHome>复制网址</button>
+<p id=copyResult></p><p>保留 ZIP。Orion 的「···」中选「扩展」，点「＋」从文件安装。启用后新建标签页打开本站。此扩展未经商店审核，会读取并操作大麦、12306 指定网页。自动化可能违反平台规则，导致订单取消或账号受限。</p>
+<p>提前登录官网，保存任务后点「带配置进入网页版」。先核对资料，选择是否允许本次提交，再点「启动一次」。启动后保持同一标签页在前台。验证和付款由本人完成，切到 App 后无法继续。若中断，请先查订单。</p></details>
 <div class=posters>
 <div class="poster live">
 <button id=add>
@@ -74,33 +79,34 @@ nav small{margin-left:auto}body,input,select{font-size:16px}#how,details{line-he
 <div class=hero><svg id=art viewBox="0 0 550 360" preserveAspectRatio="none" aria-hidden=true></svg>
 <h2 id=name></h2><small id=meta></small><p id=caption>距离开售</p>
 <div id=timer><span id=digits></span><span id=ms></span></div>
-<div class=actions><button id=arm class=green></button><a id=go class=lite  rel="noopener noreferrer">立即打开大麦</a></div><div role=status id=status></div></div>
+<div class=actions><button hidden id=send class=green>带配置进入网页版</button><button id=arm class=green></button><a id=go class=lite  rel="noopener noreferrer">立即打开大麦</a></div><div role=status id=status></div></div>
 <article hidden id=prep style="margin-top:16px;line-height:1.65">
 <h2 id=prepTitle></h2><p id=planText style="font-size:16px;color:inherit;overflow-wrap:anywhere"></p>
 <div id=railGuide>起售当天，在铁路 12306 App 查询行程，按页面提示预填乘车人、车次和席别，开售后由你一键提交。若显示“预约购票”，可按官方提示提前预约。<details><summary>没票时如何候补？</summary>在官方平台选择可候补的车次及席别，核对截止时间，提交并预付后由铁路系统按规则兑现。<br><a class=text rel="noreferrer" href="https://mobile.12306.cn/otsmobile/h5/otsbussiness/houbuRules/houbuRules.html">查看铁路官方候补规则</a></details></div>
-<div id=liveGuide>提前进入演出详情，核对场次、票档和观演人。如有“想看”或开售提醒，可在大麦内设置。开售后请自行选票并提交。</div>
+<div id=liveGuide>提前进入演出详情，核对场次、票档和观演人。如有“想看”或开售提醒，可在大麦内设置。普通提醒模式需自己选票和提交。</div>
 <button type=button class=lite id=planCopy>复制购票清单</button><small role=status id=copyHint></small></article>
-<p id=how>提醒只会响铃或打开官网。请保持亮屏，选票、提交和付款由你在官方平台操作。</p><section><article><div class=line><h2>开售日程</h2><button class=text id=edit>编辑当前任务</button></div><div id=list></div><p id=tip></p></article>
+<p id=orionHow hidden>导入只传递设置。到官网后核对订单条件并点击「启动一次」。铁路还需选站、日期并填写乘车人。普通提醒不传递设置。</p><p id=how>提醒只会响铃或打开官网。请保持亮屏，选票、提交和付款由你在官方平台操作。</p><section><article><div class=line><h2>开售日程</h2><button class=text id=edit>编辑当前任务</button></div><div id=list></div><p id=tip></p></article>
 <article><div class=line><h2>开抢前检查</h2><small id=count></small></div>
 <div id=checks></div><button class=text id=sound>▷ 试听提示音</button><small id=audioInfo></small></article></section>
 <details><summary>在微信或 Orion 中使用</summary>
 <p>微信扫码即可用。若网页无法跳转，复制本站网址，在 Orion 或 Safari 打开，再创建提醒。无需安装扩展。不同浏览器的任务各自保存。</p>
 <button id=copy>复制本站网址</button><p id=urlText></p>
 <p>开售时间按北京时间填写，请先校准手机时间。保存后点启动，保持页面在前台并避免锁屏。切换任务、刷新或关闭页面会停止当前提醒。建议在官方平台提前登录，铁路余票不足时可使用官方候补。</p></details>
-<details><summary>隐私与使用说明</summary><p>TicketGo 是独立的开售提醒工具，与大麦、铁路 12306 无隶属关系。本站不会代购或自动下单。任务仅保存在当前浏览器，编辑任务时可删除。不要输入姓名、证件、账号、支付信息或含登录凭据的链接。访问本站时托管方可能处理 IP 地址等连接信息。打开官网后适用相应平台的规则与隐私政策。</p></details>
+<details><summary>隐私与使用说明</summary><p>TicketGo 是独立的开售提醒工具，与大麦、铁路 12306 无隶属关系。本站不代购。可选扩展会依照你在官网确认的设置尝试点击并提交真实订单。任务仅保存在当前浏览器，编辑任务时可删除。不要输入姓名、证件、账号、支付信息或含登录凭据的链接。访问本站时托管方可能处理 IP 地址等连接信息。打开官网后适用相应平台的规则与隐私政策。</p></details>
 <footer>TicketGo · 手机开售提醒　<a class=text href="poster.png">查看扫码海报</a></footer></main>
 <dialog id=modal><form id=form><div class=line><h2 id=heading></h2><button type=button class=text id=closeForm>取消</button></div>
 <fieldset id=concert>
 <label>演出名称<input required maxlength=60 id=titleInput placeholder="与官网演出全名一致"></label>
 <label>大麦演出链接<input type=url required id=url placeholder="https://detail.damai.cn/…"></label>
 <div class=line><label>场次<input id=show maxlength=64 placeholder="周六 19:30"></label><label>票档<input id=prices maxlength=48 placeholder="看台 680元"></label></div>
-</fieldset>
+<details id=advanced><summary>Orion 演出选票设置</summary><label>按点击顺序填写网页原文，每行一项。跳过已选项，不含提交或付款。<textarea id=steps rows=3 maxlength=1000 placeholder="周六 19:30&#10;看台 680元&#10;立即购买"></textarea></label>
+<label>应付总额（元）<input id=total type=number min=0.01 step=0.01></label></details></fieldset>
 <fieldset id=train><div class=line><label>出发站<input id=from required maxlength=24 placeholder="上海虹桥"></label><button id=swap type=button class=lite aria-label="交换车站">⇄</button><label>到达站<input id=to required maxlength=24 placeholder="武汉"></label></div>
 <label>乘车日期<input type=date id=travel required></label>
 <div class=line><label>优先车次<input id=trains maxlength=80 placeholder="G1，G3"></label><label>席别<select id=seat><option>二等座</option><option>一等座</option><option>商务座</option><option>硬座</option><option>硬卧</option><option>软卧</option><option>软座</option><option>高级软卧</option><option>无座</option></select></label></div>
-<small>车次可留空，提示信息仅用于本人核对。本站不收集姓名，请到官网选择对应车站、日期并填写乘车人。</small></fieldset>
+<small>车次可留空，使用扩展时留空会按结果顺序选车。本站不收集姓名，请到官网选择对应车站、日期并填写乘车人。</small></fieldset>
 <label>开售时间（北京时间，按官方公布时间填写）<input type=datetime-local required step=1 id=date></label>
 <div class=line><label><span id=unit>张数</span><input id=qty type=number min=1 max=99 required></label><label style="flex:2">提醒方式<select id=mode><option value=300>提前 5 分钟打开官网</option><option value=30>提前 30 秒打开官网</option><option value=60>提前 1 分钟打开官网</option><option value=0>开售时打开官网</option><option value=-1>只响铃</option></select></label></div>
 <small>定时跳转仅打开官网。不会传递任务或代为下单。</small>
 <p id=error role=alert></p><div class=line><button type=button id=del class=text>删除任务</button><button id=submit>保存任务</button></div></form></dialog>
-<script src="./app.js?v=3"></script></html>
+<script src="./app.js?v=300"></script></html>
